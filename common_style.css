@@ -1,0 +1,187 @@
+/* common_style.css - enhanced visibility for Skills, Tools & Hobbies, and friend names */
+
+/* ===========================
+   BASE / LAYOUT
+=========================== */
+:root{
+  --accent: #00bcd4;
+  --accent-2: #ff4081;
+  --bg: #0d0d0d;
+  --card-bg: #151515;
+  --muted: #bdbdbd;
+  --text: #f5f5f5;
+  --glow: 0 0 10px rgba(0,188,212,0.6);
+}
+
+* { box-sizing: border-box; }
+html,body { height:100%; }
+body {
+  font-family: 'Poppins', system-ui, "Segoe UI", Roboto, Arial;
+  background: radial-gradient(circle at top, #0d0d0d 0%, #050505 100%);
+  color: var(--text);
+  margin: 0;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ===========================
+   TYPOGRAPHY
+=========================== */
+h1 { font-size: 2.6rem; color: var(--accent); margin: .2rem 0; text-align:center; }
+h2 { font-size: 2rem; margin: .4rem 0; color: #e0f7fa; }
+h3 { font-size: 1.4rem; margin: .35rem 0; color: #fff; }
+p { margin: 0 0 1rem 0; color: #e6eef0; }
+a { color: var(--accent-2); text-decoration: none; }
+a:hover, a:focus { color: #ff80ab; text-decoration: underline; transform: translateY(-1px); transition: transform .2s; }
+
+/* ===========================
+   STRUCTURAL ELEMENTS
+=========================== */
+header, main, footer, nav, section, article, aside {
+  display: block;
+  padding: 12px 18px;
+}
+
+/* ===========================
+   NAVBAR / BUTTONS
+=========================== */
+.navbar {
+  background: linear-gradient(90deg, #0b0b0b, #111111);
+  border-bottom: 2px solid rgba(0,188,212,0.12);
+}
+.navbar-brand { font-weight: 700; font-size: 1.2rem; color: var(--accent); }
+.nav-link { color: #cfcfcf !important; padding: .5rem .75rem; border-radius: 6px; }
+.nav-link.active { color: #ffe082 !important; background: rgba(255,235,59,0.08); }
+
+.btn-primary {
+  background: linear-gradient(90deg, var(--accent), #0097a7);
+  border: none;
+  padding: .6rem 1.1rem;
+  font-weight: 600;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: transform .18s, box-shadow .18s;
+}
+.btn-primary:hover { transform: translateY(-4px); box-shadow: 0 8px 20px rgba(0,188,212,0.25); }
+
+/* ===========================
+   CARDS, GALLERY
+=========================== */
+.card {
+  background: var(--card-bg);
+  border: 1px solid rgba(255,255,255,0.06);
+  border-radius: 14px;
+  padding: 18px;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.6);
+  transition: transform .25s;
+}
+.card:hover { transform: translateY(-4px); }
+
+/* ===========================
+   ABOUT PAGE ENHANCEMENTS
+=========================== */
+.skill-badge {
+  display:inline-block;
+  padding:.45rem .9rem;
+  margin:.3rem .35rem;
+  border-radius:999px;
+  background:linear-gradient(135deg, #082f38, #044a59);
+  color:#ffffff;
+  font-weight:600;
+  font-size:0.95rem;
+  box-shadow: 0 0 12px rgba(0,188,212,0.35);
+  transition: transform .25s, box-shadow .25s;
+}
+.skill-badge:hover {
+  transform: scale(1.12);
+  box-shadow: 0 0 18px rgba(0,188,212,0.7);
+}
+
+ul { list-style: disc inside; padding-left:0; }
+ul ul {
+  list-style-type: circle;
+  margin-left: 1rem;
+  font-size: 0.95rem;
+  color: #b7f4ff;
+}
+section ul li strong {
+  color: #80deea;
+}
+
+/* Tools & Hobbies heading glow */
+h4 {
+  color: #00e5ff;
+  text-shadow: 0 0 6px rgba(0,229,255,0.6);
+}
+
+/* ===========================
+   FRIENDS PAGE ENHANCEMENTS
+=========================== */
+.gallery figcaption {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: #00e5ff;
+  text-align: center;
+  text-shadow: 0 0 8px rgba(0,229,255,0.6);
+  margin-top: .35rem;
+  letter-spacing: 0.5px;
+  transition: transform .25s, text-shadow .25s;
+}
+.gallery figcaption:hover {
+  transform: scale(1.15);
+  text-shadow: 0 0 14px rgba(0,229,255,0.9);
+}
+
+.friend-info {
+  color: #c1f4ff;
+  text-align: center;
+  font-size: 0.95rem;
+  margin-top: .35rem;
+}
+
+/* ===========================
+   IMAGES / EFFECTS
+=========================== */
+img, picture { max-width:100%; height:auto; display:block; border-radius: 12px; }
+.hover-zoom { transition: transform .35s, box-shadow .35s; }
+.hover-zoom:hover { transform: scale(1.06); box-shadow: 0 12px 25px rgba(0,0,0,0.7); }
+
+.transform-rotate:hover { transform: rotate(-3deg) scale(1.05); transition: transform .25s; }
+
+/* ===========================
+   ANIMATIONS
+=========================== */
+@keyframes floaty {
+  0%,100% { transform: translateY(0); opacity: 1; }
+  50% { transform: translateY(-8px); opacity: .95; }
+}
+.loop-float { animation: floaty 4s ease-in-out infinite; }
+
+/* ===========================
+   IDs & UTILITIES
+=========================== */
+#welcome { text-shadow: 2px 2px 10px rgba(0,188,212,0.4); padding: 6px; }
+.center { text-align:center; }
+.small-muted { color: var(--muted); font-size: .95rem; }
+.container { max-width:1100px; margin: 0 auto; padding: 0 12px; }
+
+/* ===========================
+   ACCESSIBILITY
+=========================== */
+:focus-visible { outline: 3px solid rgba(255,64,129,0.18); outline-offset: 3px; }
+
+/* ===========================
+   FOOTER
+=========================== */
+footer {
+  background:#050505;
+  color:#eee;
+  border-top:1px solid rgba(255,255,255,0.05);
+}
+
+/* Responsive adjustments */
+@media (max-width:768px){
+  .gallery figcaption { font-size: 1.1rem; }
+  h1{ font-size:2rem; }
+  .skill-badge{ font-size:0.9rem; }
+}
